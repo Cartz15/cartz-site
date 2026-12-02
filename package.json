@@ -1,0 +1,12 @@
+{
+  "name": "cartz-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site CartZ : prix au kilomètre (Mapbox), paiement (Stripe Checkout), chat privé (Crisp).",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
