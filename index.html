@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CartZ – Convoyage de véhicules</title>
+<meta name="description" content="CartZ convoie votre véhicule d'une adresse à l'autre. Entrez vos deux adresses, le prix s'affiche, payez en ligne : votre demande est confirmée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body id="top">
+
+<section class="hero">
+<div class="wrap">
+<header class="topbar">
+<a class="logo" href="#top"><span class="logo-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>CartZ</a>
+<nav class="nav" aria-label="Navigation principale">
+<a href="#services">Services</a>
+<a href="#fonctionnement">Fonctionnement</a>
+<a href="#faq">Questions</a>
+<a href="#contact">Contact</a>
+</nav>
+<a class="btn btn-accent btn-sm" href="#commander">Commander</a>
+</header>
+
+<div class="hero-grid">
+<div class="hero-text">
+<p class="eyebrow">Convoyage de véhicules</p>
+<h1>Votre véhicule arrive à bon port. Sans que vous ayez à conduire.</h1>
+<p class="lead">Entrez vos deux adresses : le prix de la prestation s'affiche tout de suite. Payez en ligne, votre demande est confirmée.</p>
+<div class="cta-row">
+<a class="btn btn-accent" href="#commander">Commander un convoyage</a>
+<button class="btn btn-ghost" type="button" data-chat><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Discuter avec nous</button>
+</div>
+<p class="note" data-chat-note hidden style="color:#B8C0CC">Le chat n'est pas encore activé.</p>
+<div class="checks">
+<span><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Prix immédiat</span>
+<span><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Paiement sécurisé</span>
+<span><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Chat privé avec l'équipe</span>
+</div>
+</div>
+
+<section class="hero-card card" id="commander" aria-labelledby="quote-title">
+<h2 id="quote-title">Calculez votre prix</h2>
+<form id="quote-form" novalidate>
+<div class="field">
+<label for="depart">Adresse de départ</label>
+<input id="depart" name="depart" type="text" autocomplete="off" placeholder="Numéro, rue, code postal, ville" required>
+</div>
+<div class="field">
+<label for="arrivee">Adresse d'arrivée</label>
+<input id="arrivee" name="arrivee" type="text" autocomplete="off" placeholder="Numéro, rue, code postal, ville" required>
+</div>
+<button class="btn btn-accent" type="submit" id="quote-btn">Calculer le prix</button>
+</form>
+<p class="error" id="quote-error" role="alert" hidden></p>
+<div class="result" id="quote-result" aria-live="polite" hidden>
+<dl class="summary">
+<div><dt>Départ</dt><dd id="r-depart"></dd></div>
+<div><dt>Arrivée</dt><dd id="r-arrivee"></dd></div>
+<div><dt>Distance</dt><dd id="r-km"></dd></div>
+</dl>
+<div>
+<p class="price-label">Prix de la prestation</p>
+<p class="price" id="r-price"></p>
+</div>
+<form id="order-form" novalidate>
+<div class="field">
+<label for="date">Date souhaitée</label>
+<input id="date" name="date" type="date" required>
+</div>
+<div class="field">
+<label for="vehicule">Véhicule</label>
+<input id="vehicule" name="vehicule" type="text" autocomplete="off" placeholder="Marque, modèle" required>
+</div>
+<p class="error" id="order-error" role="alert" hidden></p>
+<button class="btn btn-accent" type="submit" id="pay-btn">Payer et confirmer ma demande</button>
+</form>
+<p class="note">Votre demande est confirmée dès la réception du paiement.</p>
+</div>
+</section>
+</div>
+</div>
+</section>
+
+<section class="section-white trust">
+<div class="wrap">
+<div class="row">
+<div class="item"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><div><strong>Conducteur dédié</strong><p>Un seul conducteur, de la prise en charge à la livraison.</p></div></div>
+<div class="item"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></span><div><strong>État des lieux</strong><p>Constat avec photos au départ et à l'arrivée.</p></div></div>
+<div class="item"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><div><strong>Prix immédiat</strong><p>Le prix s'affiche dès que vous saisissez vos deux adresses.</p></div></div>
+<div class="item"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><strong>Paiement sécurisé</strong><p>Vous réglez en ligne, sur une page de paiement sécurisée.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="services">
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow">Nos services</p>
+<h2 class="title">Un convoyage adapté à chaque besoin</h2>
+<p class="sub">Que vous soyez particulier ou professionnel, nous déplaçons votre véhicule d'un point A à un point B, en toute tranquillité.</p>
+</div>
+<div class="row">
+<div class="tile"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><h3>Particuliers</h3><p>Achat ou vente d'un véhicule à distance, déménagement, retour de vacances : nous amenons votre voiture là où vous en avez besoin.</p></div>
+<div class="tile"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><h3>Garages et concessions</h3><p>Livraison de véhicules neufs ou d'occasion, rapatriement de reprises, transferts entre sites.</p></div>
+<div class="tile"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><h3>Loueurs et flottes</h3><p>Repositionnement de véhicules, retours de fin de contrat, rotations de flotte pour les entreprises.</p></div>
+<div class="tile"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><h3>Courte ou longue distance</h3><p>Le prix suit simplement la distance entre vos deux adresses : entrez-les et vous le connaissez.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section dark" id="fonctionnement">
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow">Fonctionnement</p>
+<h2 class="title">Quatre étapes, de la demande à la livraison</h2>
+</div>
+<div class="row steps">
+<div class="step"><span class="n">01</span><h3>Calculez votre prix</h3><p>Entrez vos deux adresses : le prix s'affiche selon la distance.</p></div>
+<div class="step"><span class="n">02</span><h3>Payez en ligne</h3><p>Réglez sur la page de paiement sécurisée. Votre demande est confirmée dès la réception du paiement.</p></div>
+<div class="step"><span class="n">03</span><h3>Échangez avec nous</h3><p>Une question sur la prise en charge ? Le chat privé vous met en relation avec notre équipe.</p></div>
+<div class="step"><span class="n">04</span><h3>Livraison</h3><p>Votre véhicule est convoyé jusqu'à l'adresse d'arrivée par un conducteur dédié.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="wrap faq-wrap">
+<div class="section-head">
+<p class="eyebrow">Questions fréquentes</p>
+<h2 class="title">Vos questions, nos réponses</h2>
+</div>
+<div class="faq">
+<details>
+<summary>Comment est calculé le prix ?<span aria-hidden="true">+</span></summary>
+<p>Le prix est la distance de route entre vos deux adresses, multipliée par <span data-ppk>1,9</span> € par kilomètre. C'est le prix total de la prestation.</p>
+</details>
+<details>
+<summary>Quand ma demande est-elle confirmée ?<span aria-hidden="true">+</span></summary>
+<p>Votre demande est confirmée dès que nous recevons votre paiement. Vous pouvez ensuite échanger avec l'équipe par le chat privé.</p>
+</details>
+<details>
+<summary>Puis-je poser une question avant de commander ?<span aria-hidden="true">+</span></summary>
+<p>Oui, ouvrez le chat privé : votre conversation reste entre vous et l'administrateur, sans partager votre numéro ni votre e-mail.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section class="section dark" id="contact">
+<div class="wrap contact">
+<div class="contact-main">
+<p class="eyebrow">Contact</p>
+<h2 class="title">Parlons de votre convoyage</h2>
+<p class="sub">Une question avant de commander ? Ouvrez une conversation privée avec notre équipe : pas besoin de partager votre numéro ni votre e-mail.</p>
+<button class="btn btn-accent" type="button" data-chat><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Ouvrir le chat privé</button>
+<p class="note" data-chat-note hidden style="color:#B8C0CC">Le chat n'est pas encore activé.</p>
+</div>
+<div class="panel">
+<h3>Pour commander, préparez :</h3>
+<ul>
+<li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>L'adresse de départ et l'adresse d'arrivée</li>
+<li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>La marque et le modèle du véhicule</li>
+<li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>La date souhaitée</li>
+<li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Votre moyen de paiement</li>
+</ul>
+<a class="btn btn-ghost btn-sm" href="#commander" style="align-self:flex-start">Calculer mon prix</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div class="foot-top">
+<div><p class="brand">CartZ</p><p style="max-width:360px;font-size:15px;line-height:1.6">Convoyage de véhicules pour particuliers et professionnels.</p></div>
+<div class="foot-links">
+<a href="#services">Services</a>
+<a href="#fonctionnement">Fonctionnement</a>
+<a href="#commander">Commander</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+<div class="foot-bottom">
+<p>© 2026 CartZ SAS. Tous droits réservés.</p>
+<div class="foot-links"><a href="/legal.html">Mentions légales et CGV</a></div>
+</div>
+</div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Merci – CartZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="page">
+<div class="bar"><div class="wrap"><div class="topbar"><a class="logo" href="/"><span class="logo-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>CartZ</a></div></div></div>
+<main id="thanks">
+<h1 id="thanks-title">Vérification de votre paiement…</h1>
+<p id="thanks-text" aria-live="polite">Un instant, nous vérifions votre commande.</p>
+<div class="card" id="thanks-details" hidden>
+<dl class="summary">
+<div><dt>Départ</dt><dd id="t-depart"></dd></div>
+<div><dt>Arrivée</dt><dd id="t-arrivee"></dd></div>
+<div><dt>Date souhaitée</dt><dd id="t-date"></dd></div>
+<div><dt>Montant payé</dt><dd id="t-montant"></dd></div>
+</dl>
+</div>
+<div class="cta-row">
+<button class="btn btn-accent" type="button" data-chat>Ouvrir le chat privé</button>
+<a class="btn btn-sm" style="border-color:var(--ink)" href="/">Retour à l'accueil</a>
+</div>
+<p class="note" data-chat-note hidden>Le chat n'est pas encore activé.</p>
+</main>
+<script src="/app.js" defer></script>
+</body>
+</html>
